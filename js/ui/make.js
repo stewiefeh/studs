@@ -1,5 +1,5 @@
 import { S, newProject, save } from "../state.js";
-import { GENRES, THEMES, LENGTHS, NAME_A, NAME_B } from "../data.js";
+import { GENRES, THEMES, LENGTHS, NAME_A, NAME_B, DEV_DAY_COST } from "../data.js";
 import { escapeHtml, pick } from "../util.js";
 import { toast } from "./fx.js";
 import { sfx } from "../audio.js";
@@ -19,7 +19,7 @@ export function renderMake(root,ctx){
   } else if(w.step===2){
     const sum=Math.round((w.alloc.d+w.alloc.t+w.alloc.c)*100);
     html+=`<div class="wizard-step panel"><h3>Split your dev time</h3>
-      <p style="font-size:14px;margin-bottom:10px">Where the hours go. Each genre wants a different mix, and matching it pays.</p>
+      <p style="font-size:14px;margin-bottom:10px">Where the hours go. Each genre wants a different mix, and matching it pays. Dev time costs ${DEV_DAY_COST} studs a day.</p>
       <label style="display:block;margin-bottom:6px;font-weight:800;font-size:14px">Design <input class="slider" id="sl-d" type="range" min="0" max="100" value="${Math.round(w.alloc.d*100)}"></label>
       <label style="display:block;margin-bottom:6px;font-weight:800;font-size:14px">Tech <input class="slider" id="sl-t" type="range" min="0" max="100" value="${Math.round(w.alloc.t*100)}"></label>
       <label style="display:block;margin-bottom:6px;font-weight:800;font-size:14px">Content <input class="slider" id="sl-c" type="range" min="0" max="100" value="${Math.round(w.alloc.c*100)}"></label>

@@ -30,3 +30,14 @@ h2.view-title{font-family:var(--font-display);font-weight:700;font-size:22px;mar
 .update-btn small{font-family:var(--font-body);font-weight:700;font-size:12px;color:#fff;opacity:.9}
 .update-btn.btn-yellow small,.update-btn.btn-ghost small{color:#444}
 .section-h{font-family:var(--font-display);font-weight:600;font-size:18px;margin:18px 0 8px}
+.chip-mine{background:var(--tint-mint)}
+.adlive{display:inline-block;margin:2px 0 8px}
+.disc-row{display:flex;gap:10px;align-items:center;padding:10px 12px;border:3px solid var(--ink);border-radius:var(--radius-sm);background:#fff;box-shadow:var(--shadow-sm)}
+.disc-row+.disc-row{margin-top:8px}
+.disc-row .rank{font-family:var(--font-display);font-weight:700;font-size:15px;width:24px;text-align:center;flex:none}
+.disc-row .meta{flex:1;min-width:0}
+.disc-row h3{font-family:var(--font-display);font-weight:600;font-size:16px;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
+.disc-row .sub{font-size:12px;font-weight:700;color:#555}
+.disc-row .nums{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:12px;font-weight:800}
+.disc-row.mine{background:var(--tint-mint);cursor:pointer}
+.disc-row.mine:active{transform:translate(2px,2px)}
