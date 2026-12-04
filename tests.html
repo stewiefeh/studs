@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Studs test harness</title>
+<style>body{font-family:monospace;padding:16px;background:#fff}.pass{color:#1f9d55}.fail{color:#d62b1f}h1{font-size:18px}</style>
+</head>
+<body>
+<h1>Studs test harness</h1>
+<div id="out">running...</div>
+<script type="module">
+import { S, setState, freshState, save, load, resetState, newProject } from "./js/state.js";
+import { advanceDay, shipProject, doUpdate } from "./js/sim/tick.js";
+import { computeQuality, repeatsFor, repeatPenaltyFor } from "./js/sim/quality.js";
+import { SEASON } from "./js/data.js";
+const out=document.getElementById("out");
+const results=[];
+function check(name,cond,info){
+  results.push({name,cond:!!cond,info:info||""});
+}
+resetState();
+// 1: fresh state
+check("fresh state",S.day===0&&S.games.length===0&&S.project===null);
+// 2: build and ship a game
+S.project=newProject({name:"Test Quest",genreId:"rpg",theme:"Anime",alloc:{d:0.35,t:0.30,c:0.35},lenId:"short"});
+let guard=0;
+while(S.project&&S.project.daysLeft>0&&guard<30){ advanceDay(); guard++; }
+check("dev completes",S.project&&S.project.daysLeft<=0);
+const g=shipProject();
+check("ship creates game",!!g&&S.games.length===1);
+check("quality in range",g.quality>=5&&g.quality<=99,"q="+g.quality);
+check("ratio in range",g.ratio>=0.2&&g.ratio<=0.9);
+check("best ratchets",S.best>=g.quality);
+// 3: 40 days with weekly updates, assert sane numbers
+let ok=true,why="";
+for(let i=0;i<40;i++){
+  if(i%7===3) doUpdate(g,"content");
+  advanceDay();
+  if(!isFinite(g.active)||!isFinite(g.ratio)||!isFinite(g.lastImpressions)){ ok=false; why="non-finite at day "+S.day; break; }
+  if(g.ratio<0||g.ratio>1){ ok=false; why="ratio out of range"; break; }
+  if(g.dauHist.length>21){ ok=false; why="history too long"; break; }
+  if(g.reviews.length>60){ ok=false; why="reviews too many"; break; }
+  if(S.studs<0){ ok=false; why="negative studs"; break; }
+}
+check("40-day sim stays sane",ok,why);
+// 4: quality rises from content points
+const qBefore=g.quality;
+doUpdate(g,"quality");
+check("quality patch raises quality",g.quality>=qBefore,"before="+qBefore+" after="+g.quality);
+// 5: variety penalty bites
+const qSame=computeQuality(g.pts,g.allocScore,g.fitScore,repeatPenaltyFor(2));
+const qFresh=computeQuality(g.pts,g.allocScore,g.fitScore,0);
+check("variety penalty lowers score",qSame<qFresh);
+// 6: seasonality: Saturday beats Monday
+check("saturday spike",SEASON[5]>SEASON[1],SEASON[5]+" vs "+SEASON[1]);
+// 7: save/load roundtrip
+const dayBefore=S.day;
+save();
+check("save/load roundtrip",load()===true&&S.day===dayBefore);
+// render
+out.innerHTML=results.map(r=>`<div class="${r.cond?"pass":"fail"}">${r.cond?"PASS":"FAIL"}: ${r.name}${r.info?" ("+r.info+")":""}</div>`).join("")
+ +(results.every(r=>r.cond)?"<h1 class='pass'>ALL PASS</h1>":"<h1 class='fail'>FAILURES</h1>");
+</script>
+</body>
+</html>
