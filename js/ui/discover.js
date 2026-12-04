@@ -13,7 +13,7 @@ export function renderDiscover(root,ctx){
     rows.push({npc:true,id:null,seed:n.id,name:n.name,studio:n.studio,genreId:n.genreId,theme:n.theme,ratio:n.ratio,active:npcActive(n,S.day,season),score:engagementScore({quality:n.quality,ratio:n.ratio,age:n.age},S.day)});
   }
   for(const g of S.games){
-    rows.push({npc:false,id:g.id,seed:g.id,g,genreId:g.genreId,ratio:g.ratio,active:Math.round(g.active),score:engagementScore({quality:g.quality,ratio:g.ratio,age:Math.max(0,S.day-g.releaseDay),adStrength:(g.adDaysLeft>0?g.adStrength:0)},S.day)});
+    rows.push({npc:false,id:g.id,seed:g.id,g,name:g.name,theme:g.theme,genreId:g.genreId,ratio:g.ratio,active:Math.round(g.active),score:engagementScore({quality:g.quality,ratio:g.ratio,age:Math.max(0,S.day-g.releaseDay),adStrength:(g.adDaysLeft>0?g.adStrength:0)},S.day)});
   }
   rows.sort((a,b)=>b.score-a.score);
   const mineOutside=rows.map((r,i)=>({r,rank:i+1})).filter(x=>!x.r.npc&&x.rank>10);
