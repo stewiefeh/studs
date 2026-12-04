@@ -1,5 +1,5 @@
 import { hashStr } from "../util.js";
-const COLORS=["#D62B1F","#1E5BD6","#F5C518","#101010","#ffffff"];
+const COLORS=["#ff5a47","#4d8dff","#ffcf4d","#8b5cf6","#38d990","#f2f5ff"];
 export function mosaicHTML(seed,small=false){
   const h=hashStr(String(seed));
   let cells="";
