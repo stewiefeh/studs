@@ -1,4 +1,4 @@
-import { hashStr } from "../util.js";
+import { hashStr } from "../util.js?v=4";
 const COLORS=["#ff5a47","#4d8dff","#ffcf4d","#8b5cf6","#38d990","#f2f5ff"];
 export function mosaicHTML(seed,small=false){
   const h=hashStr(String(seed));

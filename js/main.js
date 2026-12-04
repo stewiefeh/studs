@@ -1,13 +1,13 @@
-import { S, load, save } from "./state.js";
-import { advanceDay } from "./sim/tick.js";
-import { renderDesk } from "./ui/desk.js";
-import { renderMake } from "./ui/make.js";
-import { renderGame } from "./ui/game.js";
-import { renderDiscover } from "./ui/discover.js";
-import { toast, shake } from "./ui/fx.js";
-import { sfx, music, isMuted, setMuted } from "./audio.js";
-import { DAY_NAMES } from "./data.js";
-import { fmt, rollUp } from "./util.js";
+import { S, load, save } from "./state.js?v=4";
+import { advanceDay } from "./sim/tick.js?v=4";
+import { renderDesk } from "./ui/desk.js?v=4";
+import { renderMake } from "./ui/make.js?v=4";
+import { renderGame } from "./ui/game.js?v=4";
+import { renderDiscover } from "./ui/discover.js?v=4";
+import { toast, shake } from "./ui/fx.js?v=4";
+import { sfx, music, isMuted, setMuted } from "./audio.js?v=4";
+import { DAY_NAMES } from "./data.js?v=4";
+import { fmt, rollUp } from "./util.js?v=4";
 
 load();
 const view=document.getElementById("view");

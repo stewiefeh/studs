@@ -1,8 +1,8 @@
-import { S, save } from "../state.js";
-import { pointsPerDayOf, computeQuality, expectationFor, initialRatio, repeatsFor, repeatPenaltyFor, allocScoreOf, fitScoreOf } from "./quality.js";
-import { dayTick, applyUpdate } from "./players.js";
-import { genReviews } from "./reviews.js";
-import { UPDATE_TYPES, DEV_DAY_COST, LOAN_FLOOR, ADS } from "../data.js";
+import { S, save } from "../state.js?v=4";
+import { pointsPerDayOf, computeQuality, expectationFor, initialRatio, repeatsFor, repeatPenaltyFor, allocScoreOf, fitScoreOf } from "./quality.js?v=4";
+import { dayTick, applyUpdate } from "./players.js?v=4";
+import { genReviews } from "./reviews.js?v=4";
+import { UPDATE_TYPES, DEV_DAY_COST, LOAN_FLOOR, ADS } from "../data.js?v=4";
 
 export function pointsPerDayOfWrapper(p){ return pointsPerDayOf(p); }
 

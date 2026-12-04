@@ -1,8 +1,8 @@
-import { SEASON, PLATFORM_CUT } from "../data.js";
-import { impressionsFor, adStrengthOf } from "./discover.js";
-import { S } from "../state.js";
-import { clamp } from "../util.js";
-import { genreById, expectationFor, computeQuality } from "./quality.js";
+import { SEASON, PLATFORM_CUT } from "../data.js?v=4";
+import { impressionsFor, adStrengthOf } from "./discover.js?v=4";
+import { S } from "../state.js?v=4";
+import { clamp } from "../util.js?v=4";
+import { genreById, expectationFor, computeQuality } from "./quality.js?v=4";
 
 export function appeal(g){
   const gen=genreById(g.genreId);

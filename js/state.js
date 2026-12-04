@@ -1,4 +1,4 @@
-import { daysFor } from "./data.js";
+import { daysFor } from "./data.js?v=4";
 export const VERSION=2;
 export const START_STUDS=5000;      // a studio opens with real funding
 const KEY="studs.save.v2";

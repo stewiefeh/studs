@@ -1,4 +1,4 @@
-import { pick } from "../util.js";
+import { pick } from "../util.js?v=4";
 
 const TPL={
   updated:["the update actually fixed my issues, came back","new content is genuinely good, keep it up","this is what i wanted from day one","update brought me back, worth it"],

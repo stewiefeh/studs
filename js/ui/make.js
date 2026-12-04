@@ -1,8 +1,8 @@
-import { S, newProject, save } from "../state.js";
-import { GENRES, THEMES, LENGTHS, NAME_A, NAME_B, DEV_DAY_COST } from "../data.js";
-import { escapeHtml, pick } from "../util.js";
-import { toast } from "./fx.js";
-import { sfx } from "../audio.js";
+import { S, newProject, save } from "../state.js?v=4";
+import { GENRES, THEMES, LENGTHS, NAME_A, NAME_B, DEV_DAY_COST } from "../data.js?v=4";
+import { escapeHtml, pick } from "../util.js?v=4";
+import { toast } from "./fx.js?v=4";
+import { sfx } from "../audio.js?v=4";
 
 let w=null;
 function freshWizard(){ return {step:0,genreId:null,theme:null,alloc:{d:0.34,t:0.33,c:0.33},lenId:"medium",name:""}; }

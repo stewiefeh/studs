@@ -1,10 +1,10 @@
-import { S } from "../state.js";
-import { fmt, pct, escapeHtml } from "../util.js";
-import { genreById } from "../sim/quality.js";
-import { shipProject } from "../sim/tick.js";
-import { mosaicHTML } from "./mosaic.js";
-import { toast, confetti } from "./fx.js";
-import { sfx } from "../audio.js";
+import { S } from "../state.js?v=4";
+import { fmt, pct, escapeHtml } from "../util.js?v=4";
+import { genreById } from "../sim/quality.js?v=4";
+import { shipProject } from "../sim/tick.js?v=4";
+import { mosaicHTML } from "./mosaic.js?v=4";
+import { toast, confetti } from "./fx.js?v=4";
+import { sfx } from "../audio.js?v=4";
 
 export function renderDesk(root,ctx){
   const el=document.createElement("div");

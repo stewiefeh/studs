@@ -1,10 +1,10 @@
-import { S } from "../state.js";
-import { fmt, pct, escapeHtml } from "../util.js";
-import { genreById } from "../sim/quality.js";
-import { npcsFor, npcActive, engagementScore } from "../sim/discover.js";
-import { SEASON, PLATFORM_CUT } from "../data.js";
-import { mosaicHTML } from "./mosaic.js";
-import { sfx } from "../audio.js";
+import { S } from "../state.js?v=4";
+import { fmt, pct, escapeHtml } from "../util.js?v=4";
+import { genreById } from "../sim/quality.js?v=4";
+import { npcsFor, npcActive, engagementScore } from "../sim/discover.js?v=4";
+import { SEASON, PLATFORM_CUT } from "../data.js?v=4";
+import { mosaicHTML } from "./mosaic.js?v=4";
+import { sfx } from "../audio.js?v=4";
 
 export function renderDiscover(root,ctx){
   const season=SEASON[((S.day%7)+7)%7];

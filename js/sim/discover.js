@@ -1,6 +1,6 @@
-import { GENRES, SEASON, NAME_A, NAME_B, PLATFORM_CUT } from "../data.js";
-import { clamp, hashStr, mulberry, pick } from "../util.js";
-import { genreById } from "./quality.js";
+import { GENRES, SEASON, NAME_A, NAME_B, PLATFORM_CUT } from "../data.js?v=4";
+import { clamp, hashStr, mulberry, pick } from "../util.js?v=4";
+import { genreById } from "./quality.js?v=4";
 
 const STUDIOS=["BrickForge","LavaLamp Labs","PixelPals","MoonLite","RedBlock","Waffle Games","Summit","Static Void","Cobalt","Tumble"];
 
