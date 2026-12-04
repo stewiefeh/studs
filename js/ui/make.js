@@ -30,7 +30,7 @@ export function renderMake(root,ctx){
     html+=`<div class="wizard-nav"><button class="btn btn-ghost" id="mk-prev">Back</button><button class="btn btn-blue" id="mk-next" ${sum===100?"":"disabled"}>Next</button></div>`;
   } else {
     html+=`<div class="wizard-step panel"><h3>Name it and start</h3>
-      <input id="mk-name" type="text" maxlength="28" placeholder="Game name" value="${escapeHtml(w.name)}" style="width:100%;padding:12px;border:3px solid var(--ink);border-radius:12px;font-family:var(--font-display);font-size:18px">
+      <input id="mk-name" type="text" maxlength="28" placeholder="Game name" value="${escapeHtml(w.name)}" style="width:100%;padding:12px;background:rgba(255,255,255,.06);border:2px solid var(--line-strong);border-radius:12px;color:var(--text);font-family:var(--font-display);font-size:18px">
       <button class="btn btn-yellow btn-small" id="mk-dice" style="margin-top:8px">Random name</button>
     </div>`;
     html+=`<div class="wizard-nav"><button class="btn btn-ghost" id="mk-prev">Back</button><button class="btn btn-red" id="mk-go" ${w.name.trim()?"":"disabled"}>Start building</button></div>`;
