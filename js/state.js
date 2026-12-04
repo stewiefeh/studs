@@ -47,7 +47,7 @@ export function load(){
         if(!s.project.artStyle) s.project.artStyle="cartoon";
         if(!s.project.camera) s.project.camera="third";
         if(!s.project.audience) s.project.audience="teens";
-        s.project.shift=s.project.shift||null;
+        s.project.shift=s.project.shift||{used:false};
         s.project.sprint=s.project.sprint||{done:false,score:0};
       }
     }
