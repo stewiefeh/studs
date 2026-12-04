@@ -1,5 +1,5 @@
-import { GENRES, fit } from "../data.js?v=4";
-import { clamp } from "../util.js?v=4";
+import { GENRES, fit } from "../data.js?v=5";
+import { clamp } from "../util.js?v=5";
 
 export function genreById(id){ return GENRES.find(g=>g.id===id) || GENRES[0]; }
 

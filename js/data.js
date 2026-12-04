@@ -26,6 +26,53 @@ export const LENGTHS=[
   {id:"long",name:"Long",days:20,blurb:"20 days"}
 ];
 export function daysFor(lenId){ const l=LENGTHS.find(x=>x.id===lenId); return l?l.days:10; }
+
+// ---- v5: the creation surface gets deep ----
+export const ART_STYLES=[
+  {id:"cartoon",name:"Cartoon",blurb:"Friendly, reads at a glance",speed:1.0,appeal:1.0},
+  {id:"realistic",name:"Realistic",blurb:"Pricy to make, looks premium",speed:0.85,appeal:1.06},
+  {id:"pixel",name:"Pixel",blurb:"Cheap and charming",speed:1.15,appeal:0.96},
+  {id:"anime",name:"Anime",blurb:"Big with RPG crowds",speed:0.95,appeal:1.03},
+  {id:"lowpoly",name:"Low-poly",blurb:"Fast to build, clean look",speed:1.1,appeal:0.99},
+  {id:"voxel",name:"Voxel",blurb:"Blocky and proud of it",speed:1.05,appeal:0.98}
+];
+export const CAMERAS=[
+  {id:"third",name:"3rd person",blurb:"The Roblox default"},
+  {id:"first",name:"1st person",blurb:"Immersive, scares harder"},
+  {id:"topdown",name:"Top-down",blurb:"Great for tycoons and sims"},
+  {id:"side",name:"Side-scroller",blurb:"Classic platformer feel"}
+];
+export const AUDIENCES=[
+  {id:"kids",name:"Kids",blurb:"Smaller crowd, loyal players",market:0.92,ret:0.02},
+  {id:"teens",name:"Teens",blurb:"Your crowd, big and loud",market:1.06,ret:0},
+  {id:"all",name:"Everyone",blurb:"Widest reach, harder to please",market:1.0,ret:0}
+];
+// genre affinities are bonus appeal when the feature fits the genre
+export const FEATURES=[
+  {id:"voicechat",name:"Voice chat",blurb:"Talk while you play",upkeep:40,session:2,genres:["party","rpg"]},
+  {id:"pets",name:"Pets",blurb:"Collectible buddies",upkeep:30,session:2,ret:0.03,genres:["sim","rpg"]},
+  {id:"trading",name:"Trading economy",blurb:"Players trade with players",upkeep:60,session:3,ret:0.04,genres:["sim","rpg","tycoon"]},
+  {id:"combat",name:"Combat system",blurb:"Swords, guns, drama",upkeep:50,session:2,genres:["rpg","horror"]},
+  {id:"builder",name:"Build tools",blurb:"Players build their own stuff",upkeep:45,session:2,genres:["obby","sim","tycoon"]},
+  {id:"quests",name:"Quest chain",blurb:"A reason to come back",upkeep:35,session:1,ret:0.05,genres:["rpg","horror"]},
+  {id:"seasonpass",name:"Season pass",blurb:"Monthly rewards ladder",upkeep:55,session:1,ret:0.03,genres:["sim","party","rpg"]},
+  {id:"lobby",name:"Custom lobby",blurb:"A hangout before the game",upkeep:25,session:1,genres:["party","tycoon"]},
+  {id:"leaderboard",name:"Leaderboards",blurb:"Global flexing",upkeep:20,session:1,ret:0.02,genres:["obby","party"]},
+  {id:"minimap",name:"Minimap",blurb:"Never get lost",upkeep:20,session:1,genres:["rpg","sim","horror"]}
+];
+export const CREWS=[
+  {id:"solo",name:"Solo",blurb:"Just you",cost:0,speed:1.0},
+  {id:"junior",name:"+ Junior dev",blurb:"Ship faster, costs more",cost:120,speed:1.4},
+  {id:"senior",name:"+ Senior dev",blurb:"Ships way faster, pricey",cost:400,speed:1.9}
+];
+export const ICON_COLORS=["#ff5a47","#4d8dff","#ffcf4d","#8b5cf6","#38d990","#f2609b","#2fd4c8","#f2f5ff"];
+export const ICON_MOTIFS=[
+  {id:"tower",name:"Tower"},
+  {id:"orb",name:"Orb"},
+  {id:"sword",name:"Sword"},
+  {id:"flag",name:"Flag"}
+];
+
 export const SEASON=[0.95,0.80,0.80,0.85,0.90,1.25,1.10]; // Sun..Sat
 export const DAY_NAMES=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 export const DEV_DAY_COST=60;      // studs per dev day
