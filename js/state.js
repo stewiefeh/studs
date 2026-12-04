@@ -19,7 +19,7 @@ function normAlloc(a){
   }
   return a;
 }
-function load(){ // local, not exported below until assigned
+export function load(){
   try{
     const raw=localStorage.getItem(KEY);
     if(!raw) return false;
@@ -60,8 +60,6 @@ function load(){ // local, not exported below until assigned
     return true;
   }catch(e){ return false; }
 }
-const loaded=load();
-export { loaded as didLoad };
 export function resetState(){ setState(freshState()); save(); }
 export const dayOfWeek=()=>S.day%7;
 export function newProject(o){
