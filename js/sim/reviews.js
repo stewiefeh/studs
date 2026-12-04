@@ -8,9 +8,10 @@ const TPL={
   repeat:["isn't this just [prev] again?","same idea as the last one, pass","recycling much?"],
   great:["addicted, send help","i play this every day with my friends","underrated gem, tell your friends","best thing i played this week"],
   bad:["half of what the title promises is missing","glitches in the first five minutes","who playtested this?","not fun, sorry"],
-  neutral:["it's fine, kills time","good with friends, mid alone","solid little game","no complaints, no hype"]
+  mehUp:["solid little game","no complaints, no hype","does what it says","pretty decent honestly"],
+  mehDown:["it's fine, kills time","good with friends, mid alone","kinda mid but it works","okay i guess, nothing special"]
 };
-const CAUSE_ORDER=["updated","bounce","short","stale","repeat","great","bad","neutral"];
+
 
 export function genReviews(g,tickRes,day,prevName,rnd){
   const players=tickRes.players;
@@ -27,13 +28,15 @@ export function genReviews(g,tickRes,day,prevName,rnd){
   if(g.quality-g.expectation<-8) causes.push("bad");
   if(causes.length===0) causes.push("neutral");
   const out=[];
+  // The thumb always matches what the comment says: causes with a clear
+  // feeling get that feeling, and the lukewarm pool splits by side.
+  const POS={updated:1,great:1};
   for(let i=0;i<count;i++){
     const cause=causes[Math.floor(rnd()*causes.length)%causes.length];
-    let up;
-    if(cause==="updated"||cause==="great") up=rnd()<0.85;
-    else if(cause==="neutral") up=rnd()<0.5;
-    else up=rnd()<0.25;
-    let text=pick(rnd,TPL[cause]||TPL.neutral);
+    let up,text;
+    if(POS[cause]){ up=true; text=pick(rnd,TPL[cause]); }
+    else if(cause==="neutral"){ up=rnd()<0.5; text=pick(rnd,up?TPL.mehUp:TPL.mehDown); }
+    else { up=false; text=pick(rnd,TPL[cause]); }
     text=text.replace("[prev]",prevName||"your last game");
     out.push({day,up,text,cause});
   }

@@ -6,7 +6,7 @@ import { doUpdate, runAd } from "../sim/tick.js?v=5";
 import { rankOf } from "../sim/discover.js?v=5";
 import { UPDATE_TYPES, ADS, LOAN_FLOOR, PLATFORM_CUT, FEATURES, CREWS } from "../data.js?v=5";
 import { iconHTML } from "./mosaic.js?v=5";
-import { liveActive, clockString } from "../sim/live.js?v=5";
+import { liveActive, earnedNow, hourFactor, clockString } from "../sim/live.js?v=5";
 import { toast, shake } from "./fx.js?v=5";
 import { sfx } from "../audio.js?v=5";
 
@@ -32,6 +32,25 @@ function drawSpark(cv,hist){
 }
 const STREAM_LABELS={base:"In-game spending",prem:"Premium payouts",pass:"Game passes",boost:"Boost products",ads:"In-game ads"};
 
+function trafficBars(){ // the platform's 24-hour traffic curve, current hour lit
+  const vals=[]; for(let h=0;h<24;h++) vals.push(hourFactor(h*60+30));
+  const max=Math.max(...vals);
+  const cur=Math.floor(S.clock/60)%24;
+  return vals.map((v,h)=>`<span class="tbar${h===cur?" now":""}" style="height:${Math.round(8+92*v/max)}%"></span>`).join("");
+}
+let liveCache=null, liveLast=0;
+export function tickLive(force){ // patch the moving numbers without re-rendering the view
+  if(!liveCache) return;
+  const {el,g}=liveCache;
+  if(!el.isConnected){ liveCache=null; return; }
+  const now=performance.now();
+  if(!force&&now-liveLast<800) return;
+  liveLast=now;
+  const p=el.querySelector('[data-live="playing"]'); if(p) p.textContent=fmt(liveActive(g));
+  const e=el.querySelector('[data-live="earned"]'); if(e) e.textContent=fmt(earnedNow(g));
+  const cur=Math.floor(S.clock/60)%24;
+  el.querySelectorAll(".tbar").forEach((b,i)=>b.classList.toggle("now",i===cur));
+}
 export function renderGame(root,ctx,id){
   const g=S.games.find(x=>x.id===id);
   if(!g){ ctx.go("desk"); return; }
@@ -83,15 +102,18 @@ export function renderGame(root,ctx,id){
   <section class="panel">
     <h3 class="h-display" style="font-size:18px;margin-bottom:8px">Right now</h3>
     <dl class="stats-grid">
-      <div class="stat-box"><dt>Playing now</dt><dd>${fmt(liveActive(g))}</dd></div>
+      <div class="stat-box"><dt>Playing now</dt><dd data-live="playing">${fmt(liveActive(g))}</dd></div>
       <div class="stat-box"><dt>All-time peak</dt><dd>${fmt(g.peak)}</dd></div>
       <div class="stat-box"><dt>Impressions</dt><dd>${fmt(g.lastImpressions||0)}</dd></div>
       <div class="stat-box"><dt>New players</dt><dd>${fmt(g.lastPlayers||0)}</dd></div>
       <div class="stat-box"><dt>Discover rank</dt><dd>#${rank}</dd></div>
       <div class="stat-box"><dt>Pass sales</dt><dd>${fmt(g.lastPassSales||0)}</dd></div>
-      <div class="stat-box"><dt>Studs earned</dt><dd>${fmt(g.earned)}</dd></div>
+      <div class="stat-box"><dt>Studs earned</dt><dd data-live="earned">${fmt(earnedNow(g))}</dd></div>
       <div class="stat-box"><dt>Days since update</dt><dd>${dsu}</dd></div>
     </dl>
+    <div class="section-h" style="margin:12px 0 6px">Platform traffic, today</div>
+    <div class="traffic" aria-label="Platform traffic by hour of day">${trafficBars()}</div>
+    <div class="traffic-note">the platform's daily rhythm: quiet nights, busy after-school evenings, weekends run hotter</div>
     <div class="section-h" style="margin:12px 0 6px">Players, last ${g.dauHist.length||0} days</div>
     <canvas id="spark" class="spark" aria-label="Daily active players, last three weeks"></canvas>
   </section>
@@ -135,4 +157,6 @@ export function renderGame(root,ctx,id){
     if(ad){ sfx.whoosh(); toast(ad.name+" is live. Reach boosted for "+ad.days+" days."); ctx.refresh(); }
   }));
   drawSpark(el.querySelector("#spark"),g.dauHist);
+  liveCache={el,g};
+  tickLive(true);
 }

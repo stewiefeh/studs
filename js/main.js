@@ -1,7 +1,7 @@
 import { S, load, save } from "./state.js?v=5";
 import { renderDesk } from "./ui/desk.js?v=5";
 import { renderMake } from "./ui/make.js?v=5";
-import { renderGame } from "./ui/game.js?v=5";
+import { renderGame, tickLive } from "./ui/game.js?v=5";
 import { renderDiscover } from "./ui/discover.js?v=5";
 import { toast, shake } from "./ui/fx.js?v=5";
 import { sfx, music, isMuted, setMuted } from "./audio.js?v=5";
@@ -95,4 +95,4 @@ sndBtn.addEventListener("click",()=>{
 });
 paintSnd();
 refresh();
-startClock({onDay,onTick:(rolled)=>{ if(isMinigameOpen()) return; hud(); if(rolled) refresh(); }});
+startClock({onDay,onTick:(rolled)=>{ if(isMinigameOpen()) return; hud(); if(rolled) refresh(); else tickLive(); }});
