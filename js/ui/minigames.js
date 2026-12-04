@@ -10,11 +10,12 @@ function overlay(title,subtitle,cls){
   const ov=document.createElement("div");
   ov.className="mg-overlay";
   ov.innerHTML=`<div class="mg-panel ${cls||""}">
-    <div class="mg-head"><h3>${escapeHtml(title)}</h3><div class="mg-timer" id="mg-timer">--</div></div>
+    <div class="mg-head"><h3>${escapeHtml(title)}</h3><div class="mg-timer" id="mg-timer">--</div><button class="mg-quit" id="mg-quit" title="Quit without banking">&times;</button></div>
     <p class="mg-sub">${escapeHtml(subtitle)}</p>
     <div class="mg-body" id="mg-body"></div>
   </div>`;
   document.body.appendChild(ov);
+  ov.querySelector("#mg-quit").addEventListener("click",()=>{ sfx.click(); closeAll(); });
   open=ov;
   setFrozen(true);
   return ov;
@@ -22,10 +23,16 @@ function overlay(title,subtitle,cls){
 export function isMinigameOpen(){ return !!open; }
 export function closeAll(){
   if(open){ open.remove(); open=null; }
+  finished=false;
   setFrozen(false);
 }
+let finished=false;
 function finish(score,blurb,onDone){
+  if(finished) return;             // never paint two results
+  finished=true;
   const body=open.querySelector("#mg-body");
+  const tm=open.querySelector("#mg-timer"); if(tm) tm.textContent="done";
+  const q=open.querySelector("#mg-quit"); if(q) q.remove();
   const grade=score>=85?"Masterclass":score>=65?"Solid shift":score>=40?"Rough day":"Barely shipped anything";
   body.innerHTML=`<div class="mg-result">
     <div class="mg-score">${Math.round(score)}</div>
@@ -63,6 +70,7 @@ export function openCode(onDone){
   const order=CODE_ROUNDS.slice().sort(()=>Math.random()-0.5).slice(0,8);
   function render(){
     if(round>=order.length||t<=0){
+      clearInterval(iv);
       const score=Math.min(100,correct*11+t*0.6);
       finish(score,correct+"/"+order.length+" fixed. Craft points banked.",onDone);
       return;
@@ -85,12 +93,13 @@ export function openCode(onDone){
       }
     }));
   }
-  const iv=setInterval(()=>{
+  let iv=null;
+  render();
+  iv=setInterval(()=>{
     t-=0.1;
     timerEl.textContent=Math.ceil(t)+"s";
     if(t<=0){ clearInterval(iv); render(); }
   },100);
-  render();
 }
 
 // ---------- Build set: match the blueprint on a 6x5 grid ----------
@@ -142,16 +151,21 @@ export function openBuild(onDone){
   body.innerHTML=`<div class="mg-meter-wrap"><div class="mg-meter" id="mg-meter" style="width:0%"></div></div>
     <div class="mg-grid">${gridHTML()}</div>`;
   const grid=body.querySelector(".mg-grid");
+  function matched(){ let m=0; for(let i=0;i<W*H;i++) if(state[i]&&cells[i]) m++; return m===needed&&state.every((v,i)=>v||!cells[i]); }
   grid.querySelectorAll(".mg-cell").forEach(c=>c.addEventListener("click",()=>{
+    if(finished) return;
     const i=Number(c.dataset.i);
     state[i]=!state[i];
     c.classList.toggle("on",state[i]);
     sfx.click();
     const m=check();
-    const pctv=updateMeter(m);
-    if(pctv>=100&&t>0){ t=Math.min(t+5,total); }
+    updateMeter(m);
+    if(matched()&&t>0){          // blueprint matched: ship it now, seconds left become the bonus
+      clearInterval(iv);
+      finish(100,"Flawless set with "+Math.ceil(t)+"s to spare. Respect.",onDone);
+    }
   }));
-  const iv=setInterval(()=>{
+  let iv=setInterval(()=>{
     t-=0.1;
     timerEl.textContent=Math.ceil(t)+"s";
     if(t<=0){
