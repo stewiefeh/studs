@@ -33,14 +33,21 @@
 <script>
 (function(){
   function show(msg){var d=document.getElementById("boot-error");if(!d){d=document.createElement("div");d.id="boot-error";d.style.cssText="position:fixed;left:8px;right:8px;bottom:76px;background:#D62B1F;color:#fff;font:12px monospace;padding:8px;border-radius:10px;z-index:99;white-space:pre-wrap";document.body.appendChild(d);}d.textContent=msg;}
+  function isNoise(msg){return /window\.ethereum|web3|MetaMask|wallet extension/i.test(msg||"");}
   window.addEventListener("error",function(e){
     var src=e.filename||"";
     if(src.indexOf(location.origin)!==0) return; // not our code (browser shields, extensions): ignore
+    if(isNoise(e.message)) return; // shield-injected wallet checks get attributed to the page: ignore
+    var path=src.slice(location.origin.length);
+    // our game code always lives under /js/ (or the test harness page). errors attributed to
+    // the bare page are other scripts injected into it (brave's ethereum check), not ours
+    if(path.indexOf("/js/")===-1&&path.indexOf("tests.html")===-1) return;
     var file=src.split("/").pop()||"?";
     show("Error: "+(e.message||"unknown")+"\n"+file+":"+(e.lineno||"?")+":"+(e.colno||"?"));
   });
   window.addEventListener("unhandledrejection",function(e){
     var r=e.reason;
+    if(isNoise(r&&r.message||String(r||""))) return;
     if(r&&r.stack&&r.stack.indexOf(location.origin)===-1) return;
     show("Promise error: "+((r&&r.message)||String(r)));
   });
