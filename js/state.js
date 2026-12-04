@@ -71,7 +71,7 @@ export function newProject(o){
     features:o.features||[],crew:o.crew||"solo",
     passPrice:o.passPrice||0,boostsOn:!!o.boostsOn,adsIn:!!o.adsIn,
     icon:o.icon||null,
-    shift:null,              // today's work session (a minigame), null when used
+    shift:{used:false},              // today's work session (a minigame), null when used
     sprint:{done:false,score:0}
   };
 }
