@@ -159,3 +159,5 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 .traffic .tbar.now{background:var(--yellow);box-shadow:0 0 10px rgba(255,207,77,.3)}
 .traffic-note{font-size:11px;font-weight:700;color:var(--muted);margin-top:4px}
 .stat-box dd{font-variant-numeric:tabular-nums}
+
+.chip-new{background:rgba(56,217,144,.16);color:var(--mint);border-color:rgba(56,217,144,.35)}

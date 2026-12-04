@@ -7,29 +7,40 @@ const STUDIOS=["BrickForge","LavaLamp Labs","PixelPals","MoonLite","RedBlock","W
 
 // Rival games on the platform. Stable identity per slot, stats derived from
 // the day, so nothing extra needs saving and the chart stays consistent.
+// Real platforms have a steep pyramid: a couple of front-page giants, some big
+// games, a mid tier, and a long tail of small titles. Tiers are stable per slot.
+export const TIERS={
+  mega: {q:[82,97], r:[0.88,0.96], min:90000, max:420000, decay:140, age:[20,140], floor:9000},
+  big:  {q:[72,94], r:[0.82,0.95], min:12000, max:95000,  decay:80,  age:[8,120],   floor:1500},
+  mid:  {q:[55,88], r:[0.62,0.92], min:700,   max:14000,  decay:45,  age:[2,70],    floor:120},
+  small:{q:[28,80], r:[0.34,0.88], min:40,    max:2600,   decay:26,  age:[0,45],    floor:6}
+};
+const TIER_ORDER=["mega","mega","big","big","mid","mid","mid","mid","small","small","small","small","small","small"];
 export function npcsFor(day){
   const out=[];
-  for(let i=0;i<8;i++){
+  for(let i=0;i<14;i++){
+    const tier=TIER_ORDER[i%TIER_ORDER.length], T=TIERS[tier];
     const r=mulberry(hashStr("npc-slot-"+i));
     const genre=GENRES[Math.floor(r()*GENRES.length)%GENRES.length];
-    const hit=r()<0.2;
-    const quality=clamp(Math.round(30+r()*58)+(hit?12:0),20,97);
-    const age=Math.floor(r()*45);
-    const ratio=clamp(0.34+(quality/100)*0.55+(r()-0.5)*0.08,0.2,0.97);
+    const quality=clamp(Math.round(T.q[0]+r()*(T.q[1]-T.q[0])),20,97);
+    const age=T.age[0]+Math.floor(r()*(T.age[1]-T.age[0]));
+    const ratio=clamp(T.r[0]+r()*(T.r[1]-T.r[0]),0.2,0.97);
     const name=pick(r,NAME_A)+" "+pick(r,NAME_B);
     const studio=pick(r,STUDIOS);
     const theme=THEMES_SAFE[Math.floor(r()*THEMES_SAFE.length)%THEMES_SAFE.length];
-    out.push({npc:true,id:"npc"+i,name,studio,genreId:genre.id,theme,quality,ratio,age,ageBase:age,hit});
+    out.push({npc:true,id:"npc"+i,name,studio,genreId:genre.id,theme,quality,ratio,age,ageBase:age,tier,hit:tier==="mega"||tier==="big"});
   }
   return out;
 }
 import { THEMES } from "../data.js?v=5";
 const THEMES_SAFE=THEMES;
 export function npcActive(n,day,season){
-  const base=(25+2.1*n.quality)*Math.exp(-n.age/26)+8;
+  const T=TIERS[n.tier]||TIERS.small;
+  const qFrac=clamp((n.quality-T.q[0])/(T.q[1]-T.q[0]),0,1);
+  const base=(T.min+(T.max-T.min)*qFrac)*Math.exp(-n.age/T.decay);
   const wob=0.75+0.25*Math.sin((day+Number(n.id.slice(3))*7)*0.7);
   const trend=(S.world&&S.world.trendTheme===n.theme)?1.4:1;
-  return Math.max(3,Math.round(base*wob*season*(n.hit?1.6:1)*trend));
+  return Math.max(Math.round(T.floor*0.5),Math.round(base*wob*season*trend));
 }
 export function adStrengthOf(g){
   return (g.adDaysLeft>0)?(g.adStrength||0):0;

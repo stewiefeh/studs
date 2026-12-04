@@ -17,7 +17,7 @@ export function renderDiscover(root,ctx){
     rows.push({npc:false,id:g.id,seed:g.id,g,name:g.name,theme:g.theme,genreId:g.genreId,ratio:g.ratio,active:liveNow(g.active,g.id),score:engagementScore({quality:g.quality,ratio:g.ratio,age:Math.max(0,S.day-g.releaseDay),adStrength:(g.adDaysLeft>0?g.adStrength:0)},S.day)});
   }
   rows.sort((a,b)=>b.score-a.score);
-  const mineOutside=rows.map((r,i)=>({r,rank:i+1})).filter(x=>!x.r.npc&&x.rank>10);
+  const mineOutside=rows.map((r,i)=>({r,rank:i+1})).filter(x=>!x.r.npc&&x.rank>12);
   const trend=S.world&&S.world.trendTheme?S.world.trendTheme:null;
   const row=(r,i)=>`
     <div class="disc-row${r.npc?" inert":" mine"}"${r.id?` data-id="${r.id}" role="button" tabindex="0"`:""}>
@@ -25,7 +25,7 @@ export function renderDiscover(root,ctx){
       ${r.g?iconHTML(r.g,true):mosaicHTML(r.seed,true)}
       <div class="meta">
         <h3>${escapeHtml(r.name)}${r.npc?"":' <span class="chip chip-mine">yours</span>'}</h3>
-        <div class="sub">${r.npc?escapeHtml(r.studio)+" · ":""}${genreById(r.genreId).name} · ${pct(r.ratio)} up${trend&&r.theme===trend?' <span class="chip chip-trend">hot</span>':""}</div>
+        <div class="sub">${r.npc?escapeHtml(r.studio)+" · ":""}${genreById(r.genreId).name} · ${pct(r.ratio)} up${trend&&r.theme===trend?' <span class="chip chip-trend">hot</span>':""}${r.npc&&r.age<4?' <span class="chip chip-new">new</span>':""}</div>
       </div>
       <div class="nums"><span>${fmt(r.active)} playing</span><span>eng ${Math.round(r.score)}</span></div>
     </div>`;
@@ -36,7 +36,7 @@ export function renderDiscover(root,ctx){
     <h3 class="h-display" style="font-size:18px;margin-bottom:6px">The chart today</h3>
     <p style="font-size:13px;font-weight:700;color:var(--muted)">Where players land. The platform ranks games by engagement, and the top of the chart takes most of the impressions.</p>
   </section>
-  <div style="margin-top:12px">${rows.slice(0,10).map(row).join("")}</div>`;
+  <div style="margin-top:12px">${rows.slice(0,12).map(row).join("")}</div>`;
   if(mineOutside.length){
     html+=`<div class="section-h">Your games, further down</div>${mineOutside.map(x=>row(x.r,x.rank-1)).join("")}`;
   }
