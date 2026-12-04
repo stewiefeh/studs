@@ -1,0 +1,32 @@
+h2.view-title{font-family:var(--font-display);font-weight:700;font-size:22px;margin:6px 2px 12px}
+.game-card{display:flex;gap:12px;align-items:center;padding:12px;border:3px solid var(--ink);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow-sm);cursor:pointer;transition:transform .08s}
+.game-card:active{transform:translate(2px,2px)}
+.game-card+.game-card{margin-top:10px}
+.game-card .meta{flex:1;min-width:0}
+.game-card h3{font-family:var(--font-display);font-weight:600;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.game-card .sub{font-size:13px;color:#555;font-weight:700}
+.game-card .nums{display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-size:13px;font-weight:800}
+.empty{border:3px dashed var(--ink);border-radius:var(--radius);padding:22px;text-align:center;font-weight:700;color:#555}
+.project-card .row{display:flex;gap:12px;align-items:center}
+.alloc-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.alloc-bars .ab{border:2px solid var(--ink);border-radius:10px;background:#fff;padding:6px 8px;font-size:12px;font-weight:800;text-align:center}
+.alloc-bars .ab i{display:block;height:8px;border-radius:99px;background:var(--blue);margin-top:4px}
+.wizard-step{margin-bottom:16px}
+.wizard-step h3{font-family:var(--font-display);font-size:17px;margin-bottom:8px}
+.wizard-nav{display:flex;gap:10px;margin-top:14px}
+.wizard-nav .btn{flex:1}
+.game-head{display:flex;gap:14px;align-items:center}
+.game-head h2{font-family:var(--font-display);font-weight:700;font-size:24px;line-height:1.1}
+.game-head .sub{font-size:13px;font-weight:800;color:#555;margin-top:2px}
+.ratio-wrap{margin:14px 0 4px}
+.ratio-line{display:flex;align-items:center;gap:12px;margin-top:6px}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.stat-box{border:3px solid var(--ink);border-radius:var(--radius-sm);background:#fff;padding:8px 10px;box-shadow:var(--shadow-sm)}
+.stat-box dt{font-size:11px;font-weight:800;color:#555;letter-spacing:.4px}
+.stat-box dd{font-family:var(--font-display);font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
+.stat-box dd small{font-size:12px;font-family:var(--font-body);font-weight:800;color:#555}
+.update-row{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.update-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 14px}
+.update-btn small{font-family:var(--font-body);font-weight:700;font-size:12px;color:#fff;opacity:.9}
+.update-btn.btn-yellow small,.update-btn.btn-ghost small{color:#444}
+.section-h{font-family:var(--font-display);font-weight:600;font-size:18px;margin:18px 0 8px}
