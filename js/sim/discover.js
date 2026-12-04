@@ -56,3 +56,17 @@ export function impressionsFor(g,S,dow,today){
   return Math.max(12,Math.round(base));
 }
 export { PLATFORM_CUT };
+
+// Where your game sits on today's chart.
+export function rankOf(g,S,today){
+  const mine=engagementScore({quality:g.quality,ratio:g.ratio,age:Math.max(0,today-g.releaseDay),adStrength:adStrengthOf(g)},today);
+  let better=0;
+  for(const n of npcsFor(today)){
+    if(engagementScore({quality:n.quality,ratio:n.ratio,age:n.age},today)>mine) better++;
+  }
+  for(const x of S.games){
+    if(x.id===g.id) continue;
+    if(engagementScore({quality:x.quality,ratio:x.ratio,age:Math.max(0,today-x.releaseDay)},today)>mine) better++;
+  }
+  return better+1;
+}

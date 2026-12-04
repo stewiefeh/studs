@@ -2,7 +2,7 @@ import { S, save } from "../state.js";
 import { pointsPerDayOf, computeQuality, expectationFor, initialRatio, repeatsFor, repeatPenaltyFor, allocScoreOf, fitScoreOf } from "./quality.js";
 import { dayTick, applyUpdate } from "./players.js";
 import { genReviews } from "./reviews.js";
-import { UPDATE_TYPES, DEV_DAY_COST, LOAN_FLOOR } from "../data.js";
+import { UPDATE_TYPES, DEV_DAY_COST, LOAN_FLOOR, ADS } from "../data.js";
 
 export function pointsPerDayOfWrapper(p){ return pointsPerDayOf(p); }
 
@@ -42,8 +42,7 @@ export function doUpdate(g,typeId){
   return wave;
 }
 export function runAd(g,adId){
-  const ad=(typeof adId==="object")?adId:null;
-  const tier=ad||null;
+  const tier=ADS.find(a=>a.id===adId)||null;
   if(!tier) return null;
   if(S.studs-tier.cost<LOAN_FLOOR) return null;
   S.studs-=tier.cost;
