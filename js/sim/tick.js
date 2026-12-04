@@ -2,7 +2,7 @@ import { S, save } from "../state.js";
 import { pointsPerDayOf, computeQuality, expectationFor, initialRatio, repeatsFor, repeatPenaltyFor, allocScoreOf, fitScoreOf } from "./quality.js";
 import { dayTick, applyUpdate } from "./players.js";
 import { genReviews } from "./reviews.js";
-import { UPDATE_TYPES } from "../data.js";
+import { UPDATE_TYPES, DEV_DAY_COST, LOAN_FLOOR } from "../data.js";
 
 export function pointsPerDayOfWrapper(p){ return pointsPerDayOf(p); }
 
@@ -35,20 +35,38 @@ export function shipProject(){
 export function doUpdate(g,typeId){
   const type=UPDATE_TYPES.find(t=>t.id===typeId);
   if(!type) return null;
+  if(S.studs-type.cost<LOAN_FLOOR) return null;
+  S.studs-=type.cost;
   const wave=applyUpdate(g,type,Math.random,S.day);
   save();
   return wave;
+}
+export function runAd(g,adId){
+  const ad=(typeof adId==="object")?adId:null;
+  const tier=ad||null;
+  if(!tier) return null;
+  if(S.studs-tier.cost<LOAN_FLOOR) return null;
+  S.studs-=tier.cost;
+  g.adTier=tier.id; g.adStrength=tier.strength; g.adDaysLeft=tier.days;
+  save();
+  return tier;
 }
 export function advanceDay(){
   const events=[];
   const p=S.project;
   if(p){
-    const add=pointsPerDayOf(p);
-    p.pts.d+=add.d; p.pts.t+=add.t; p.pts.c+=add.c;
-    p.daysLeft--;
-    if(p.daysLeft<=0) events.push({type:"devdone",name:p.name});
+    if(S.studs-DEV_DAY_COST>=LOAN_FLOOR){
+      S.studs-=DEV_DAY_COST;
+      const add=pointsPerDayOf(p);
+      p.pts.d+=add.d; p.pts.t+=add.t; p.pts.c+=add.c;
+      p.daysLeft--;
+      if(p.daysLeft<=0) events.push({type:"devdone",name:p.name});
+    } else {
+      events.push({type:"broke",name:p.name});
+    }
   }
   for(const g of S.games){
+    if(g.adDaysLeft>0){ g.adDaysLeft--; if(g.adDaysLeft<=0){ g.adDaysLeft=0; g.adStrength=0; } }
     const res=dayTick(g,Math.random,S.day%7,S.day);
     const revs=genReviews(g,res,S.day,g.prevName,Math.random);
     if(revs.length){ g.reviews=revs.concat(g.reviews); if(g.reviews.length>60) g.reviews.length=60; }

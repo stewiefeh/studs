@@ -3,6 +3,7 @@ import { advanceDay } from "./sim/tick.js";
 import { renderDesk } from "./ui/desk.js";
 import { renderMake } from "./ui/make.js";
 import { renderGame } from "./ui/game.js";
+import { renderDiscover } from "./ui/discover.js";
 import { toast, shake } from "./ui/fx.js";
 import { sfx } from "./audio.js";
 import { DAY_NAMES } from "./data.js";
@@ -29,11 +30,16 @@ function refresh(){
   if(current.name==="desk") renderDesk(view,ctx());
   else if(current.name==="make") renderMake(view,ctx());
   else if(current.name==="game") renderGame(view,ctx(),current.param);
+  else if(current.name==="discover") renderDiscover(view,ctx());
 }
 document.getElementById("btn-new").addEventListener("click",()=>{
   sfx.click();
   if(S.project){ toast("One project at a time. Ship this one first.","bad"); return; }
   ctx().go("make");
+});
+document.getElementById("btn-discover").addEventListener("click",()=>{
+  sfx.click();
+  ctx().go("discover");
 });
 document.getElementById("btn-day").addEventListener("click",()=>{
   const evs=advanceDay();
@@ -41,6 +47,7 @@ document.getElementById("btn-day").addEventListener("click",()=>{
   for(const e of evs){
     if(e.type==="ratings"){ players+=e.players; ups+=e.up; downs+=e.down; }
     if(e.type==="devdone"){ toast(e.name+" is ready to ship!","good"); sfx.fanfare(); }
+    if(e.type==="broke"){ toast("Out of studs: dev is paused on "+e.name+". Ship or earn first.","bad"); sfx.sad(); }
   }
   const tot=ups+downs;
   if(tot>0){

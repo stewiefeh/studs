@@ -1,4 +1,6 @@
-import { SEASON } from "../data.js";
+import { SEASON, PLATFORM_CUT } from "../data.js";
+import { impressionsFor, adStrengthOf } from "./discover.js";
+import { S } from "../state.js";
 import { clamp } from "../util.js";
 import { genreById, expectationFor, computeQuality } from "./quality.js";
 
@@ -26,13 +28,10 @@ function thumbUpProb(g){
   return clamp(1/(1+Math.exp(-(g.quality-g.expectation)/9)),0.05,0.95);
 }
 export function dayTick(g,rnd,dow,today){
-  const season=SEASON[((dow%7)+7)%7];
   g.wave=Math.max(0,(g.wave||0)*0.78);
-  const age=Math.max(0,today-g.releaseDay);
   const sinceUpdate=Math.max(0,today-g.lastUpdateDay);
   const decay=clamp(0.52+0.28*(g.quality/100)+0.18*Math.max(0,1-sinceUpdate/14),0.35,0.9);
-  const baseImp=(60+140*appeal(g))*Math.exp(-age/30)+25;
-  const impressions=baseImp*(1+2.2*(g.wave||0))*season;
+  const impressions=impressionsFor(g,S,dow,today);
   const players=impressions*playthrough(g);
   g.active=g.active*decay+players;
   g.dauHist.push(Math.round(g.active));
@@ -49,7 +48,9 @@ export function dayTick(g,rnd,dow,today){
   g.lastPlayers=players;
   g.lastBounce=bounceProb(g);
   g.lastPlay=avgPlaytime(g);
-  const studs=Math.round(players*g.lastPlay*0.05);
+  const gross=players*g.lastPlay*0.05;
+  const studs=Math.round(gross*PLATFORM_CUT);
+  g.lastGross=Math.round(gross);
   g.earned+=studs;
   return {players,impressions,up,down,studs};
 }
