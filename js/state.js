@@ -1,8 +1,9 @@
 import { daysFor } from "./data.js";
-export const VERSION=1;
-const KEY="studs.save.v1";
+export const VERSION=2;
+export const START_STUDS=5000;      // a studio opens with real funding
+const KEY="studs.save.v2";
 export function freshState(){
-  return {v:VERSION,day:0,studs:0,games:[],project:null,best:0,released:0};
+  return {v:VERSION,day:0,studs:START_STUDS,games:[],project:null,best:0,released:0};
 }
 export let S=freshState();
 export function setState(s){ S=s; }
@@ -14,6 +15,10 @@ export function load(){
     const raw=localStorage.getItem(KEY);
     if(!raw) return false;
     const s=JSON.parse(raw);
+    if(s&&s.v===1&&Array.isArray(s.games)){ // v1 -> v2: studio gets funded
+      s.v=2;
+      if(!(s.studs>=START_STUDS)) s.studs=START_STUDS;
+    }
     if(!s||s.v!==VERSION||!Array.isArray(s.games)) return false;
     if(s.project) s.project.alloc=normAlloc(s.project.alloc);
     setState(s);

@@ -117,7 +117,7 @@ export function renderGame(root,ctx,id){
   }));
   el.querySelectorAll("[data-ad]").forEach(b=>b.addEventListener("click",()=>{
     const ad=runAd(g,b.dataset.ad);
-    if(ad){ sfx.snap(); toast(ad.name+" is live. Reach boosted for "+ad.days+" days."); ctx.refresh(); }
+    if(ad){ sfx.whoosh(); toast(ad.name+" is live. Reach boosted for "+ad.days+" days."); ctx.refresh(); }
   }));
   drawSpark(el.querySelector("#spark"),g.dauHist);
 }

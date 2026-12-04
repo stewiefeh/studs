@@ -5,7 +5,7 @@ import { renderMake } from "./ui/make.js";
 import { renderGame } from "./ui/game.js";
 import { renderDiscover } from "./ui/discover.js";
 import { toast, shake } from "./ui/fx.js";
-import { sfx } from "./audio.js";
+import { sfx, music, isMuted, setMuted } from "./audio.js";
 import { DAY_NAMES } from "./data.js";
 import { fmt, rollUp } from "./util.js";
 
@@ -21,7 +21,15 @@ function updateTopbar(){
 }
 function ctx(){
   return {
-    go:(name,param)=>{ current={name,param}; refresh(); window.scrollTo(0,0); },
+    go:(name,param)=>{ current={name,param}; const sndBtn=document.getElementById("snd-toggle");
+function paintSnd(){ sndBtn.textContent=isMuted()?"\u{1F507}":"\u{1F50A}"; sndBtn.classList.toggle("snd-off",isMuted()); }
+sndBtn.addEventListener("click",()=>{
+  setMuted(!isMuted());
+  paintSnd();
+  if(!isMuted()){ music(true); sfx.click(); }
+});
+paintSnd();
+refresh(); window.scrollTo(0,0); },
     refresh
   };
 }
@@ -53,10 +61,27 @@ document.getElementById("btn-day").addEventListener("click",()=>{
   if(tot>0){
     toast("Day done: "+fmt(players)+" players, "+tot+" new ratings ("+Math.round(100*ups/tot)+"% up)");
     sfx.ping(ups/tot>=0.5);
+    if(players>0) sfx.cash();
     if(ups/tot<0.4) shake();
   } else {
     toast("A quiet day.");
   }
-  refresh();
+  const sndBtn=document.getElementById("snd-toggle");
+function paintSnd(){ sndBtn.textContent=isMuted()?"\u{1F507}":"\u{1F50A}"; sndBtn.classList.toggle("snd-off",isMuted()); }
+sndBtn.addEventListener("click",()=>{
+  setMuted(!isMuted());
+  paintSnd();
+  if(!isMuted()){ music(true); sfx.click(); }
 });
+paintSnd();
+refresh();
+});
+const sndBtn=document.getElementById("snd-toggle");
+function paintSnd(){ sndBtn.textContent=isMuted()?"\u{1F507}":"\u{1F50A}"; sndBtn.classList.toggle("snd-off",isMuted()); }
+sndBtn.addEventListener("click",()=>{
+  setMuted(!isMuted());
+  paintSnd();
+  if(!isMuted()){ music(true); sfx.click(); }
+});
+paintSnd();
 refresh();
