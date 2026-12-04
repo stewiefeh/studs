@@ -1,0 +1,19 @@
+:root{
+  --paper:#ffffff;
+  --ink:#101010;
+  --red:#d62b1f;
+  --blue:#1e5bd6;
+  --yellow:#f5c518;
+  --mint:#1f9d55;
+  --tint-red:#fdecea;
+  --tint-blue:#e9f0fd;
+  --tint-yellow:#fdf6da;
+  --tint-mint:#e7f5ee;
+  --line:#101010;
+  --radius:18px;
+  --radius-sm:12px;
+  --shadow:4px 4px 0 var(--ink);
+  --shadow-sm:3px 3px 0 var(--ink);
+  --font-display:"Fredoka",system-ui,sans-serif;
+  --font-body:"Nunito Sans",system-ui,sans-serif;
+}
