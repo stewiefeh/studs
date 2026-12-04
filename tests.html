@@ -59,27 +59,28 @@ check("saturday spike",SEASON[5]>SEASON[1],SEASON[5]+" vs "+SEASON[1]);
 const dayBefore=S.day;
 save();
 check("save/load roundtrip",load()===true&&S.day===dayBefore);
+const g2=S.games[0]; // load() re-parses the save: the live game is a new object now
 // 8: updates cost studs
 const sBefore=S.studs;
-const st=doUpdate(g,"content");
+const st=doUpdate(g2,"content");
 check("update charges studs",st!=null&&S.studs===sBefore-200);
 // 9: platform cut on daily earnings
 const s0=S.studs;
 advanceDay();
 const gain=S.studs-s0;
-const expected=Math.round(g.lastPlayers*g.lastPlay*0.05*PLATFORM_CUT);
+const expected=Math.round(g2.lastPlayers*g2.lastPlay*0.05*PLATFORM_CUT);
 check("platform cut applied",gain===expected,gain+" vs "+expected);
 // 10: rival roster is stable for a given day
 check("npc roster stable",JSON.stringify(npcsFor(9))===JSON.stringify(npcsFor(9)));
 // 11: ads buy reach
-const base=impressionsFor({...g,adStrength:0,adDaysLeft:0},S,S.day%7,S.day);
-const boosted=impressionsFor({...g,adStrength:120,adDaysLeft:3},S,S.day%7,S.day);
+const base=impressionsFor({...g2,adStrength:0,adDaysLeft:0},S,S.day%7,S.day);
+const boosted=impressionsFor({...g2,adStrength:120,adDaysLeft:3},S,S.day%7,S.day);
 check("ads lift reach",boosted>base,base+" vs "+boosted);
 // 12: alloc fractions survive bad saves
 const p2=newProject({name:"Norm",genreId:"obby",theme:"City",alloc:{d:34,t:33,c:33},lenId:"short"});
 check("alloc normalized",p2.alloc.d<1.5&&p2.alloc.t<1.5&&p2.alloc.c<1.5);
 // 13: discover rank is sane
-const rk=rankOf(g,S,S.day);
+const rk=rankOf(g2,S,S.day);
 check("rank sane",rk>=1&&rk<=20,"rank "+rk);
 // 14: dev days cost studs
 resetState(); S.studs=800;
