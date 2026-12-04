@@ -1,5 +1,6 @@
 // The studio clock runs live. Days advance on their own; you choose the speed.
 import { S, save } from "../state.js?v=5";
+import { fmt } from "../util.js?v=5";
 import { advanceDay } from "./tick.js?v=5";
 
 export const DAY_SEC=30;                 // real seconds per game day at 1x
@@ -13,6 +14,10 @@ function fmtClock(min){
   return h+":"+String(m).padStart(2,"0")+" "+ampm;
 }
 export function clockString(){ return fmtClock(S.clock); }
+export function liveActive(g){ // display-only drift so "playing now" breathes between days
+  const t=S.clock*0.13+String(g.id||"").length;
+  return Math.max(0,Math.round((g.active||0)*(1+0.05*Math.sin(t))));
+}
 export function dayProgress(){ return S.clock/1440; }
 export function setFrozen(v){ frozen=!!v; }
 export function isFrozen(){ return frozen||document.hidden; }

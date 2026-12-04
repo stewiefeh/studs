@@ -2,16 +2,12 @@ import { S } from "../state.js?v=5";
 import { fmt, pct, escapeHtml } from "../util.js?v=5";
 import { genreById } from "../sim/quality.js?v=5";
 import { shipProject, applyShift, runSprint, artOf } from "../sim/tick.js?v=5";
-import { clockString, dayProgress } from "../sim/live.js?v=5";
+import { clockString, dayProgress, liveActive } from "../sim/live.js?v=5";
 import { openCode, openBuild } from "./minigames.js?v=5";
 import { iconHTML } from "./mosaic.js?v=5";
 import { toast, confetti } from "./fx.js?v=5";
 import { sfx } from "../audio.js?v=5";
 
-function liveActive(g){ // display-only drift so "playing now" breathes between days
-  const t=S.clock*0.13+g.id.length;
-  return Math.max(0,Math.round(g.active*(1+0.05*Math.sin(t))));
-}
 export function renderDesk(root,ctx){
   const el=document.createElement("div");
   let html=`<h2 class="view-title">Your studio</h2>`;
