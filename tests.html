@@ -12,13 +12,15 @@
 import { S, setState, freshState, save, load, resetState, newProject } from "./js/state.js";
 import { advanceDay, shipProject, doUpdate } from "./js/sim/tick.js";
 import { computeQuality, repeatsFor, repeatPenaltyFor } from "./js/sim/quality.js";
-import { SEASON } from "./js/data.js";
+import { SEASON, PLATFORM_CUT } from "./js/data.js";
+import { npcsFor, impressionsFor, rankOf } from "./js/sim/discover.js";
 const out=document.getElementById("out");
 const results=[];
 function check(name,cond,info){
   results.push({name,cond:!!cond,info:info||""});
 }
 resetState();
+S.studs=800; // seed funding for the test studio
 // 1: fresh state
 check("fresh state",S.day===0&&S.games.length===0&&S.project===null);
 // 2: build and ship a game
@@ -40,7 +42,7 @@ for(let i=0;i<40;i++){
   if(g.ratio<0||g.ratio>1){ ok=false; why="ratio out of range"; break; }
   if(g.dauHist.length>21){ ok=false; why="history too long"; break; }
   if(g.reviews.length>60){ ok=false; why="reviews too many"; break; }
-  if(S.studs<0){ ok=false; why="negative studs"; break; }
+  if(S.studs<0){ ok=false; why="negative studs at day "+S.day; break; }
 }
 check("40-day sim stays sane",ok,why);
 // 4: quality rises from content points
@@ -57,6 +59,34 @@ check("saturday spike",SEASON[5]>SEASON[1],SEASON[5]+" vs "+SEASON[1]);
 const dayBefore=S.day;
 save();
 check("save/load roundtrip",load()===true&&S.day===dayBefore);
+// 8: updates cost studs
+const sBefore=S.studs;
+const st=doUpdate(g,"content");
+check("update charges studs",st!=null&&S.studs===sBefore-200);
+// 9: platform cut on daily earnings
+const s0=S.studs;
+advanceDay();
+const gain=S.studs-s0;
+const expected=Math.round(g.lastPlayers*g.lastPlay*0.05*PLATFORM_CUT);
+check("platform cut applied",gain===expected,gain+" vs "+expected);
+// 10: rival roster is stable for a given day
+check("npc roster stable",JSON.stringify(npcsFor(9))===JSON.stringify(npcsFor(9)));
+// 11: ads buy reach
+const base=impressionsFor({...g,adStrength:0,adDaysLeft:0},S,S.day%7,S.day);
+const boosted=impressionsFor({...g,adStrength:120,adDaysLeft:3},S,S.day%7,S.day);
+check("ads lift reach",boosted>base,base+" vs "+boosted);
+// 12: alloc fractions survive bad saves
+const p2=newProject({name:"Norm",genreId:"obby",theme:"City",alloc:{d:34,t:33,c:33},lenId:"short"});
+check("alloc normalized",p2.alloc.d<1.5&&p2.alloc.t<1.5&&p2.alloc.c<1.5);
+// 13: discover rank is sane
+const rk=rankOf(g,S,S.day);
+check("rank sane",rk>=1&&rk<=20,"rank "+rk);
+// 14: dev days cost studs
+resetState(); S.studs=800;
+S.project=newProject({name:"Cost",genreId:"sim",theme:"City",alloc:{d:0.25,t:0.40,c:0.35},lenId:"short"});
+const s1=S.studs;
+advanceDay();
+check("dev day cost",S.studs===s1-60,s1+" -> "+S.studs);
 // render
 out.innerHTML=results.map(r=>`<div class="${r.cond?"pass":"fail"}">${r.cond?"PASS":"FAIL"}: ${r.name}${r.info?" ("+r.info+")":""}</div>`).join("")
  +(results.every(r=>r.cond)?"<h1 class='pass'>ALL PASS</h1>":"<h1 class='fail'>FAILURES</h1>");
