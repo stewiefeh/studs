@@ -5,7 +5,7 @@ import { toast } from "./fx.js";
 import { sfx } from "../audio.js";
 
 let w=null;
-function freshWizard(){ return {step:0,genreId:null,theme:null,alloc:{d:34,t:33,c:33},lenId:"medium",name:""}; }
+function freshWizard(){ return {step:0,genreId:null,theme:null,alloc:{d:0.34,t:0.33,c:0.33},lenId:"medium",name:""}; }
 export function renderMake(root,ctx){
   if(!w) w=freshWizard();
   const el=document.createElement("div");

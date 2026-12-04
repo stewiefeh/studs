@@ -29,7 +29,22 @@
 </nav>
 <div id="toasts" class="toasts" aria-live="polite"></div>
 <div id="confetti" class="confetti" aria-hidden="true"></div>
-<script>window.addEventListener("error",function(e){var d=document.getElementById("boot-error");if(!d){d=document.createElement("div");d.id="boot-error";d.style.cssText="position:fixed;left:8px;right:8px;bottom:76px;background:#D62B1F;color:#fff;font:12px monospace;padding:8px;border-radius:10px;z-index:99;white-space:pre-wrap";document.body.appendChild(d);}d.textContent="Boot error: "+e.message;});</script>
+<script>
+(function(){
+  function show(msg){var d=document.getElementById("boot-error");if(!d){d=document.createElement("div");d.id="boot-error";d.style.cssText="position:fixed;left:8px;right:8px;bottom:76px;background:#D62B1F;color:#fff;font:12px monospace;padding:8px;border-radius:10px;z-index:99;white-space:pre-wrap";document.body.appendChild(d);}d.textContent=msg;}
+  window.addEventListener("error",function(e){
+    var src=e.filename||"";
+    if(src.indexOf(location.origin)!==0) return; // not our code (browser shields, extensions): ignore
+    var file=src.split("/").pop()||"?";
+    show("Error: "+(e.message||"unknown")+"\n"+file+":"+(e.lineno||"?")+":"+(e.colno||"?"));
+  });
+  window.addEventListener("unhandledrejection",function(e){
+    var r=e.reason;
+    if(r&&r.stack&&r.stack.indexOf(location.origin)===-1) return;
+    show("Promise error: "+((r&&r.message)||String(r)));
+  });
+})();
+</script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>
